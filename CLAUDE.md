@@ -31,6 +31,11 @@ idioms briefly in PR descriptions when they differ from Spring conventions.
   Tests check log output via capsys (pytest 9 caplog still sees non-propagating loggers).
 - Dev environment: GitHub Codespaces via .devcontainer/ (Python 3.12, uv, Node LTS for Claude Code,
   docker-in-docker for testcontainers). The owner's local PC cannot run Docker — never assume it.
+  Setup lives in .devcontainer/post-create.sh (uv, Claude Code, sibling repo, uv sync, dev
+  Postgres, alembic upgrade head) and .devcontainer/post-start.sh (dev Postgres on every start):
+  add a new setup step to a script, never as an inline postCreateCommand. Dev Postgres =
+  container `hair-db` (pgvector/pgvector:pg16) on named volume `hair-db-data`, matching the
+  default DATABASE_URL; setting DATABASE_URL (Neon) makes both scripts skip it.
   The frontend lives next to this repo in /workspaces/hair-chat-web (cloned by postCreateCommand,
   codespace has write access to it) and has its own CLAUDE.md. Forwarded ports: 8000 API, 5173 web.
 - Never call China-hosted APIs (DeepSeek, Zhipu, Moonshot, Qwen Singapore) with real user data.
